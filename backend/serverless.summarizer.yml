@@ -34,3 +34,10 @@ functions:
       - httpApi:
           path: /heavy-payload
           method: POST
+
+  ping:
+    handler: dist/handlers/summarizer.http
+    events:
+      - httpApi:
+          path: /ping
+          method: POST
