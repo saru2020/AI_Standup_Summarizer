@@ -9,6 +9,13 @@ The project runs **entirely on localhost** and showcases **microservices archite
 
 ---
 
+## Documentation
+
+- [Project analysis](docs/PROJECT_ANALYSIS.md): what the project is, how it is built, its state and main risks. Detailed version: [PROJECT_ANALYSIS_DETAILED.md](docs/PROJECT_ANALYSIS_DETAILED.md).
+- [Improvement plan](docs/IMPROVEMENT_PLAN.md): prioritized fixes and upgrades, and which pull requests address them. Detailed version: [IMPROVEMENT_PLAN_DETAILED.md](docs/IMPROVEMENT_PLAN_DETAILED.md).
+
+---
+
 ## Features
 
 - **Protocol Selection**: Choose between HTTP, gRPC, or both for service communication
@@ -74,18 +81,15 @@ The application has a clear separation of concerns:
 ### 0) Prereqs
 - Node.js 18+ and npm or yarn/pnpm
 - Docker Desktop (or Docker Engine) running
-- Serverless Framework CLI:  
-  ```bash
-  npm i -g serverless
-  ```
+- Serverless Framework: nothing to install globally; the backend scripts run the project's own copy (version 3) through `npx`
 
 ### 1) Start Databases (MongoDB + MySQL [+ Localstack optional])
 From project root:
 ```bash
 docker compose up -d
 ```
-> MySQL is exposed on `localhost:3306` (user: `root`, password: `rootpass`).  
-> MongoDB is exposed on `localhost:27017`.  
+> MySQL is exposed on `localhost:3307` (user: `root`, password: `rootpass`).  
+> MongoDB is exposed on `localhost:27018`.  
 > Localstack (optional) on `localhost:4566`.
 
 ### 2) Backend (Serverless Offline + Standalone gRPC)
@@ -94,6 +98,8 @@ cd backend
 npm install
 # copy env example and edit if needed
 cp .env.example .env
+# compile TypeScript to dist/, which every service runs from
+npm run build
 # run all services including gRPC server
 npm run dev
 ```
@@ -110,6 +116,8 @@ npm install
 npm run dev
 ```
 Open the URL printed by Vite (usually `http://localhost:5173`).
+
+> `frontend/package-lock.json` only lists the Intel Mac builds of Rollup and esbuild, so on Apple Silicon or Linux `npm run dev` stops with `Cannot find module @rollup/rollup-...`. There, install and start with Yarn, which reads the complete `frontend/yarn.lock`: `yarn install --frozen-lockfile`, then `yarn dev`.
 
 ---
 
