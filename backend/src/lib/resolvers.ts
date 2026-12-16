@@ -107,10 +107,11 @@ export const root = {
     }));
   },
 
-  createUpdate: async ({ input, protocol = 'http' }: { input: { userId: string; text: string }; protocol?: 'http' | 'grpc' }) => {
+  createUpdate: async ({ input }: { input: { userId: string; text: string; protocol?: string } }) => {
     await connectMongo();
     
     // Call Summarizer service with specified protocol
+    const protocol = input.protocol === 'grpc' ? 'grpc' : 'http';
     const summary = await callSummarizerService(input.text, protocol);
 
     const doc = await UpdateModel.create({
@@ -159,8 +160,8 @@ export const root = {
         protocol,
         message: result.message,
         timestamp: result.timestamp,
-        total_size_bytes: result.total_size_bytes,
-        chunk_count: result.data_chunks ? result.data_chunks.length : 0,
+        total_size_bytes: result.actual_size_bytes,
+        chunk_count: (result.users?.length ?? 0) + (result.transactions?.length ?? 0) + (result.logs?.length ?? 0),
         error: null
       };
     } catch (error) {
