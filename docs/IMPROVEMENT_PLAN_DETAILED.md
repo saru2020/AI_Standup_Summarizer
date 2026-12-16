@@ -8,11 +8,11 @@ There is no P0 item: nothing is deployed, and the security items below only matt
 
 | ID | Priority | Item | Status |
 |---|---|---|---|
-| IMP-01 | P1 | Use the requested protocol, route the HTTP ping and report heavy payload sizes | Addressed in PR-PLACEHOLDER(fix/protocol-routing) |
+| IMP-01 | P1 | Use the requested protocol, route the HTTP ping and report heavy payload sizes | Addressed in [#1](https://github.com/saru2020/AI_Standup_Summarizer/pull/1) |
 | IMP-02 | P1 | Summarize with a supported Gemini model and SDK | Proposed |
 | IMP-03 | P1 | Clear the advisories that `npm audit fix` can fix | Proposed |
-| IMP-04 | P1 | Build, test and type-check in CI | Addressed in PR-PLACEHOLDER(ci/add-checks) |
-| IMP-05 | P1 | Align `.env.example` with the code and docker-compose | Addressed in PR-PLACEHOLDER(chore/env-example) |
+| IMP-04 | P1 | Build, test and type-check in CI | Addressed in [#3](https://github.com/saru2020/AI_Standup_Summarizer/pull/3) |
+| IMP-05 | P1 | Align `.env.example` with the code and docker-compose | Addressed in [#2](https://github.com/saru2020/AI_Standup_Summarizer/pull/2) |
 | IMP-06 | P1 | Correct the README Quick start and link these documents | Addressed alongside these documents |
 | IMP-07 | P1 | Make the frontend install with npm on every platform | Proposed |
 | IMP-08 | P2 | Show failed lab calls as failures | Proposed |
@@ -38,7 +38,7 @@ There is no P0 item: nothing is deployed, and the security items below only matt
 - Effort: S. Risk: low; the one behavior change is that gRPC is used when asked for.
 - Dependencies: none. Once IMP-04 is on `main`, CI runs the new tests.
 - Acceptance criteria: the build and 6 tests pass on Node 18 and 22 with the network off, and 3 of the 5 new tests fail against `677a38f`. On a local serverless-offline run, `POST /ping` returns 200, the HTTP light test succeeds, the 100 KB and 1,024 KB tests report 28,745 bytes and 80 records and 295,395 bytes and 820 records over HTTP (gRPC alike), and `createUpdate` with `grpc` ends in the gRPC server's missing-key error.
-- Status: Addressed in PR-PLACEHOLDER(fix/protocol-routing).
+- Status: Addressed in [#1](https://github.com/saru2020/AI_Standup_Summarizer/pull/1).
 
 ### IMP-02, P1: Summarize with a supported Gemini model and SDK
 
@@ -92,7 +92,7 @@ There is no P0 item: nothing is deployed, and the security items below only matt
 - Effort: S. Risk: low.
 - Dependencies: none.
 - Acceptance criteria: actionlint reports nothing. Every step passes in an Ubuntu 24.04 linux/amd64 container on Node 18.20.8 and 22.23.5, with the tests run offline, both on the branch alone and with IMP-01 and IMP-05 merged (6 tests). The workflow passes on its pull request.
-- Status: Addressed in PR-PLACEHOLDER(ci/add-checks).
+- Status: Addressed in [#3](https://github.com/saru2020/AI_Standup_Summarizer/pull/3).
 
 ### IMP-14, P2: Test the handlers, the gRPC server, the data generator and the lab hook
 
@@ -136,7 +136,7 @@ There is no P0 item: nothing is deployed, and the security items below only matt
 - Effort: S. Risk: none at runtime, as serverless-dotenv-plugin never reads `.env.example`. A `backend/.env` made from the old example needs the same edits.
 - Dependencies: none.
 - Acceptance criteria: with the new example as `.env`, the `summaries` query returns an empty list against MongoDB on 27018 (it took 346 ms).
-- Status: Addressed in PR-PLACEHOLDER(chore/env-example).
+- Status: Addressed in [#2](https://github.com/saru2020/AI_Standup_Summarizer/pull/2).
 
 ### IMP-07, P1: Make the frontend install with npm on every platform
 
